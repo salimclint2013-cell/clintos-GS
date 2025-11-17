@@ -1,0 +1,67 @@
+<style>
+    legend{
+font-size:1cm;
+margin-bottom:10px;
+}
+label {
+width :10%;
+display: inline-block;
+text-align:left;
+
+
+}
+input[type="text"]
+{
+border-collapse:collapse;
+border-radius :1px;
+padding:1px;
+width:30%;
+background-color:#ffff;
+margin:3px;
+}
+input[type="password"]
+{
+border-collapse:collapse;
+border-radius :1px;
+padding:1px;
+width:30%;
+background-color:#ffff;
+margin:3px;
+}
+.curseur-main {
+  cursor: pointer;
+}
+div {
+  width: 1000px;
+  margin: auto;
+  background-color: #FFF4A3;
+  border-radius: 1px;
+}
+</style>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Bootstrap Example</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.0/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.0/js/bootstrap.min.js"></script>
+</head>
+<div  style="text-align: center;border-radius: 2px;" >
+    <legend style="border-radius: 1px;background-color: rgb(65, 65, 230);color: azure;">Inscrivez-vous</legend>
+    <form id="form2" action="insert_user_stock.php"method="POST">
+        <fieldset>
+          
+
+
+          <label>Nom </label><input type= "text" name="Nom1"autocomplete="off" placeholder="Votre Nom" required/></br>
+          <label>Prenom</label><input type= "text" name="Prenom1"autocomplete="off" placeholder="votre Prenom" required/></br>
+          <label>Email</label><input type= "text" name="Email1"autocomplete="off" placeholder="Votre Email" required/><br>
+          <label>Mot de passe</label><input type= "password" name="Motpasse"autocomplete="off" placeholder="Votre mot de passe" required /></br>
+          <input type="submit"  class="curseur-main" name="Valider"style="background-color: #1b27da; color:white" value="Valider"/>
+      </fieldset>
+      </form>  
+  </div>

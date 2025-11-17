@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+
+input[type="text"]
+{
+border-radius :5px;
+padding:5px;
+width:60%;
+background-color:#ffff;
+margin:5px;
+}
+input[type="double"]
+{
+border-radius :5px;
+padding:5px;
+width:60%;
+background-color:#ffff;
+margin:5px;
+}
+label {
+width :10%;
+display: inline-block;
+text-align:left;
+} 
+input[type="submit"]
+{
+
+padding:10px;
+
+border:1px solid #0f20da;
+border-radius:2px;
+margin-top:8px;
+width:200px;
+font-size:20px;
+font-style:bold;
+background-color: darkblue;
+color: aliceblue;
+ 
+
+}
+
+input[type="reset"]
+{
+
+padding:10px;
+
+border:1px solid #0f20da;
+border-radius:2px;
+margin-top:8px;
+width:200px;
+font-size:20px;
+font-style:bold;
+background-color: darkblue;
+color: aliceblue;
+
+
+}
+.curseur-main {
+  cursor: pointer;
+}
+
+th
+{
+    background-color: #04AA6D;
+  color: white;
+
+border:1px solid black;
+padding:5px;
+width: 50px;
+
+}
+
+td
+{
+
+border:1px solid black;
+padding-top:5px;
+}
+.curseur-main {
+  cursor: pointer;
+}
+
+th
+{
+    background-color: #04AA6D;
+  color: white;
+
+border:1px solid black;
+padding:5px;
+width: 50px;
+
+}
+
+td
+{
+
+border:1px solid black;
+padding-top:5px;
+}
+input[type="text1"]
+{
+border-collapse:collapse;
+border-radius :5px;
+padding:5px;
+width:60%;
+background-color:#ffff;
+margin:3px;
+}
+</style>
+
+    <form id="form1" action="cart.php"method="POST">
+        <fieldset>
+        <table style="width:70%" class="responsive-table" method="post" name="table1" id="table1" >
+        <tr>
+        <th>Reference </th>
+        <td><input type= "text1"  name="ref" id="references" autocomplete="off"  placeholder="Rreference Article" required onkeyup="findArticleData()"/></td>
+        </tr>
+        <tr>
+        <th>Designation</th>
+        <td><input type= "text1"  name="designation" id="designations" autocomplete="off"  placeholder="Designation" required/></td>
+        </tr>
+        <tr>
+        <th>Stock</th>
+        <td><input type= "double"  name="stock" autocomplete="off" placeholder="Stock" required /><br></td>
+        </tr>
+        <tr>
+        <th>Prix-unitaire</th>
+        <td><input type= "double"  name="pump" autocomplete="off" placeholder="Prix-unitaire"  required/></td>
+        </tr>
+        <tr>
+        <th>Rayonnage</th>
+        <td><input type= "text1"  name="rayon" autocomplete="off" placeholder="Rayon" required /></td>
+        </tr>
+        <tr>
+        <th>Casier</th>
+        <td><input type= "text1"  name="casier" id="casiers" autocomplete="off" placeholder="Casier" required /></td>
+        </tr>
+        <tr>
+        <th>Date</th>
+        <td><input type= "date"  name="dateart" autocomplete="off" placeholder="Date de ce jour" required /></td>
+        </tr>
+        <tr>
+        <th>DmL en mois</th>
+        <td><input type= "double"  name="dml" autocomplete="off" placeholder="Delais moyen date livraison entre livraison et date demande achat" required /></td>   
+        </tr>
+        
+        
+        </fieldset>
+        
+    </form>
+</table>
+<input type="submit" class="curseur-main" name="insert" value="Enregistrer"/>
+<input type="reset" class="curseur-main" name="insert" value="Annuler"/>
+
+<script>
+
+
+    function findArticleData() {
+    // Récupérer la valeur saisie dans le champ de référence
+    var reference = document.getElementById('references').value;
+
+    // Vérifier si la valeur n'est pas vide
+    if (reference.trim() !== '') {
+        // Effectuer une requête AJAX vers le script PHP pour récupérer les données de l'article
+        var xhr = new XMLHttpRequest();
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState === XMLHttpRequest.DONE) {
+                if (xhr.status === 200) {
+                    // Convertir la réponse JSON en objet JavaScript
+                    var articleData = JSON.parse(xhr.responseText);
+                    // Remplir les champs du formulaire avec les données récupérées
+                    document.getElementById('designations').value = articleData.designation;
+                    document.getElementById('casiers').value = articleData.casier;
+                    // Ajoutez d'autres champs de formulaire en fonction des données récupérées
+                    if(document.getElementById('designations').value===articleData.designation)
+                {
+                    alert("cette reference existe deja");
+                }else{
+
+                }
+                } else {
+                    // Gérer les erreurs si nécessaire
+                    
+                }
+            }
+        };
+        xhr.open('GET', 'get_article_data1.php?references='  + encodeURIComponent(reference), true);
+        xhr.send();
+    } else {
+        // Si le champ est vide, effacer les champs du formulaire
+        document.getElementById('form1').reset();
+    }
+}
+
+</script>

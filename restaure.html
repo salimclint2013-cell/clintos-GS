@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurer base de données</title>
+</head>
+<body>
+    <h2>Restaurer la base de données MySQL</h2>
+    <form action="restaure.php" method="post" enctype="multipart/form-data">
+        <label for="sql_file">Choisir un fichier .sql :</label><br>
+        <input type="file" name="sql_file" accept=".sql" required><br><br>
+        <button type="submit" name="import">Restaurer</button>
+    </form>
+</body>
+</html>

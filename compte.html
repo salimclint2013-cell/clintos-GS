@@ -1,0 +1,137 @@
+<doctype html/>
+<html>
+<head>
+<title> creation compte</title>
+<meta charset="utf-8">
+
+<style>
+label {
+width :20%;
+display: inline-block;
+text-align:left;
+
+
+}
+body{
+width:50%;
+margin:5px auto;
+background:#f4f7f8;
+padding:20px;
+
+color :#1abc9c;
+}
+
+fieldset{
+border-radius:8px;
+}
+legend{
+font-size:1.2cm;
+margin-bottom:10px;
+}
+input[type="text"]
+{
+border-radius :5px;
+padding:10px;
+width:60%;
+background-color:#ffff;
+margin:5px;
+}
+input[type="password"]
+{
+border-radius :5px;
+padding:10px;
+width:60%;
+background-color:#ffff;
+margin:5px;
+}
+input[type="Email"]
+{
+border-radius :5px;
+padding:10px;
+width:60%;
+background-color:#ffff;
+margin:5px;
+}
+input[type="number"]
+{
+border-radius :5px;
+padding:10px;
+width:60%;
+background-color:#ffff;
+margin:5px;
+}
+input[type="submit"]
+{
+position:relative;
+padding:20px;
+font-size:18px
+border=1px solid #16a085;
+border-radius:2px;
+margin-top:8px;
+width:100%;
+font-size:20px;
+font-style:bold;
+background-color:19dccc;
+
+}
+
+ul{
+padding:20px;
+margin:10px;
+background-color:3f48cc;
+
+
+}
+li{
+color:white;
+padding:20px;
+font-size:40px;
+font-style:bold;
+
+
+}
+
+</style>
+
+
+
+
+
+
+</head>
+</body>
+<header>
+<nav>
+
+
+
+
+
+</nav>
+<ul>
+<li> Comptes utilisateurs</li>
+
+</ul>
+
+
+
+
+
+</header>
+
+<form action="insert.php" method="POST">
+<fieldset>
+<legend>vous devez creer votre compte</legend>
+
+
+<label>Nom </label><input type= "text" name="Nom" placeholder="Votre Nom" required/><br>
+<label>Prenom</label><input type= "text" name="Prenom" placeholder="votre Prenom" required/><br>
+<label>Email</label><input type= "text" name="Email" placeholder="Votre Email" required/><br>
+<label>Mot de passe</label><input type= "password" name="Motpasse" placeholder="Votre mot de passe" required /><br>
+<input type="submit" name="Valider" value="Valider"/>
+
+</fieldset>
+</form>
+
+
+</body>

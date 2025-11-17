@@ -1,0 +1,57 @@
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/izimodal/1.5.1/js/iziModal.min.js"></script>
+
+
+<button id="openModal">Ouvrir la modal</button>
+<div id="maModal" style="display: none;">
+    <!-- Contenu de la modal -->
+    <p>Contenu de la modal ici</p>
+    <form id="form1" action="cart.php"method="POST">
+        <fieldset>
+        <legend>Creation Article</legend>
+        <table style="width:50%" class="responsive-table" method="post" name="table1" id="table1" >
+        <tr>
+        <th>Reference </th>
+        <td><input type= "text1" name="ref" autocomplete="off"  placeholder="Rreference Article"required/></td>
+        </tr>
+        <tr>
+        <th>Designation</th>
+        <td><input type= "text1" name="designation" autocomplete="off"  placeholder="Designation"required/></td>
+        </tr>
+        <tr>
+        <th>Stock</th>
+        <td><input type= "double" name="stock" autocomplete="off" placeholder="Stock" required/><br></td>
+        </tr>
+        <tr>
+
+        <th>Prix-unitaire</th>
+        <td><input type= "double" name="pump" autocomplete="off" placeholder="Prix-unitaire" required/></td>
+        </tr>
+        <tr>
+        <th>Rayonnage</th>
+        <td><input type= "text1" name="rayon" autocomplete="off" placeholder="Rayon" required/></td>
+        </tr>
+        <tr>
+        <th>Casier</th>
+        <td><input type= "text1" name="casier" autocomplete="off" placeholder="Casier" required/></td>
+        </tr>
+        <tr>
+        <th>Date</th>
+        <td><input type= "date" name="dateart" autocomplete="off" placeholder="Date de ce jour" required/></td>
+        </tr>
+
+        
+        </fieldset>
+    </form> 
+</div>
+<script>
+    $(document).ready(function(){
+        $("#openModal").on("click", function(){
+            $("#maModal").iziModal('open') ;
+        });
+
+        $("#maModal").iziModal();
+    });
+</script>
+
+

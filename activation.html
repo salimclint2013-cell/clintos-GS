@@ -1,0 +1,69 @@
+<style>
+    legend{
+font-size:1cm;
+margin-bottom:10px;
+}
+label {
+width :10%;
+display: inline-block;
+text-align:left;
+
+
+}
+input[type="text"]
+{
+border-collapse:collapse;
+border-radius :1px;
+padding:1px;
+width:20%;
+background-color:#ffff;
+margin:3px;
+}
+input[type="password"]
+{
+border-collapse:collapse;
+border-radius :1px;
+padding:1px;
+width:20%;
+background-color:#ffff;
+margin:3px;
+}
+.curseur-main {
+  cursor: pointer;
+}
+div {
+  width: 1000px;
+  margin: auto;
+  background-color: #FFF4A3;
+  border-radius: 1px;
+}
+</style>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Activation Compte</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.0/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.0/js/bootstrap.min.js"></script>
+</head>
+<body>
+    <div  style="text-align: center;border-radius: 2px;" >
+        <legend style="border-radius: 1px;background-color: rgb(65, 65, 230);color: azure;">Veillez Activez votre compte</legend>
+    <form id="form1"action="traitement_activation.php "method="POST">
+        <fieldset>
+        
+        
+        <label>Nom </label><input type= "text" name="nom" autocomplete="off"  placeholder="Votre Nom"required/></br>
+        <label>Mot de passe</label><input type= "password" name="mdp" autocomplete="off" placeholder="votre mot de passe" required/></br>
+        <label>Cle </label><input type= "text" name="cle" autocomplete="off"  placeholder="Votre Cle"required/></br>
+        <input type="submit"  class="curseur-main" name="connect"style="background-color: #0b6123; color:white" value="Activer"/><br>
+
+        
+        </fieldset>
+    </form> 
+    </div>
+</body>

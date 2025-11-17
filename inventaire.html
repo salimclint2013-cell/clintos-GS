@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+
+input[type="text"]
+{
+border-radius :5px;
+padding:5px;
+width:60%;
+background-color:#ffff;
+margin:5px;
+}
+input[type="double"]
+{
+border-radius :5px;
+padding:5px;
+width:60%;
+background-color:#ffff;
+margin:5px;
+}
+label {
+width :10%;
+display: inline-block;
+text-align:left;
+} 
+input[type="submit"]
+{
+
+padding:10px;
+font-size:18px
+border=1px solid #16a085;
+border-radius:2px;
+margin-top:8px;
+width:70%;
+font-size:20px;
+font-style:bold
+
+
+}
+.curseur-main {
+  cursor: pointer;
+}
+
+th
+{
+    background-color: #04AA6D;
+  color: white;
+
+border:1px solid black;
+padding:5px;
+width: 50px;
+
+}
+
+td
+{
+
+border:1px solid black;
+padding-top:5px;
+}
+.curseur-main {
+  cursor: pointer;
+}
+
+th
+{
+    background-color: #04AA6D;
+  color: white;
+
+border:1px solid black;
+padding:5px;
+width: 50px;
+
+}
+
+td
+{
+
+border:1px solid black;
+padding-top:5px;
+}
+input[type="text1"]
+{
+border-collapse:collapse;
+border-radius :5px;
+padding:5px;
+width:60%;
+background-color:#ffff;
+margin:3px;
+}
+</style>
+<form id="form6" action="invent_article.php"method="POST">
+    <fieldset>
+    <table style="width:70%" class="responsive-table" method="post" name="table1" id="table1" >
+    <tr>
+    <th>Reference </th>
+    <td><input type= "text1" name="ref" id="reference" autocomplete="off"  placeholder="Rreference Article"required onkeyup="fetchArticleData()"/></td>
+    </tr>
+    <tr>
+    <th>Designation</th>
+    <td><input type= "text1" name="designation" id="designation" autocomplete="off"  placeholder="Designation"required /></td>
+    </tr>
+    <tr>
+    <th>Quantite</th>
+    <td><input type= "double" name="quantite" autocomplete="off" placeholder="Quantite inventorier" required/><br></td>
+    </tr>
+    <tr>
+    <th>Casier</th>
+    <td><input type= "text1" name="casier" id="casier" autocomplete="off" placeholder="Casier" required /></td>
+    </tr>
+    
+
+    
+    </fieldset>
+</form>
+</table>
+<input type="submit" class="curseur-main" name="insert"style="background-color: #0b6123; color:white" value="Enregistrer"/>
+<script>
+    function fetchArticleData() {
+    // Récupérer la valeur saisie dans le champ de référence
+    var reference = document.getElementById('reference').value;
+
+    // Vérifier si la valeur n'est pas vide
+    if (reference.trim() !== '') {
+        // Effectuer une requête AJAX vers le script PHP pour récupérer les données de l'article
+        var xhr = new XMLHttpRequest();
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState === XMLHttpRequest.DONE) {
+                if (xhr.status === 200) {
+                    // Convertir la réponse JSON en objet JavaScript
+                    var articleData = JSON.parse(xhr.responseText);
+                    // Remplir les champs du formulaire avec les données récupérées
+                    document.getElementById('designation').value = articleData.designation;
+                    document.getElementById('casier').value = articleData.casier;
+                    // Ajoutez d'autres champs de formulaire en fonction des données récupérées
+                } else {
+                    // Gérer les erreurs si nécessaire
+                }
+            }
+        };
+        xhr.open('GET', 'get_article_data.php?reference=' + reference, true);
+        xhr.send();
+    } else {
+        // Si le champ est vide, effacer les champs du formulaire
+        document.getElementById('form6').reset();
+    }
+}
+
+</script>
